@@ -297,10 +297,10 @@ export default function SakhaThreeScene({ lang = 'ru', theme = 'light' }) {
         hearth.rotation.x = Math.sin(t * 2.2) * 0.08
         feetHalo.material.opacity = 0.45 + Math.sin(t * 2.5) * 0.2
       }
-      camera.position.x += (player.position.x * 0.12 + pointerX * 0.25 - camera.position.x) * 0.06
+      camera.position.x += (player.position.x + pointerX * 0.25 - camera.position.x) * 0.06
       camera.position.y += (1.75 + jumpHeight * 0.15 - camera.position.y) * 0.06
-      camera.position.z += (8.2 + (player.position.z - 2.1) * 0.08 - camera.position.z) * 0.06
-      camera.lookAt(player.position.x * 0.12, 0.18, (player.position.z - 2.1) * 0.12)
+      camera.position.z += (8.2 + player.position.z - 2.1 - camera.position.z) * 0.06
+      camera.lookAt(player.position.x, 0.18, player.position.z - 1.8)
       animalMixers.forEach((mixer) => mixer.update(dt))
       renderer.render(scene, camera)
     }
