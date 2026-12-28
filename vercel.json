@@ -1,5 +1,5 @@
 {
-  "buildCommand": null,
+  "buildCommand": "npm ci --prefix alas-src && npm audit fix --prefix alas-src && npm run build --prefix alas-src",
   "outputDirectory": ".",
   "cleanUrls": true,
   "headers": [

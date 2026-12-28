@@ -1,0 +1,87 @@
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { background: #d7edf5; color: #17343c; font-family: system-ui, sans-serif; }
+.site, .alasMap { width: 100%; height: 100%; }
+.alasMap {
+  position: relative; isolation: isolate; min-width: 0; min-height: 300px;
+  overflow: hidden; background: #d7edf5; outline: none;
+}
+.alasMap:focus-visible { outline: 2px solid #b8894e; outline-offset: -3px; }
+.threeSceneMount { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: auto; }
+.threeSceneMount canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.threeSceneMount canvas:active { cursor: grabbing; }
+.sceneLoading {
+  position: absolute; inset: 0; z-index: 8; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px; padding: 24px;
+  background: rgba(215,237,245,.94); color: #244b55; text-align: center; pointer-events: none;
+  font: 600 12px/1.5 system-ui, sans-serif;
+}
+.sceneLoading img { width: 72px; height: auto; }
+.sceneControls { position: absolute; inset: 0; z-index: 12; pointer-events: none; }
+.sceneControlsHint {
+  position: absolute; top: 12px; left: 12px; max-width: calc(100% - 170px);
+  padding: 8px 11px; border: 1px solid rgba(43,91,99,.25); border-radius: 8px;
+  background: rgba(250,253,250,.84); color: #24434a; font-size: 11px; line-height: 1.4;
+  backdrop-filter: blur(10px);
+}
+.sceneFullscreen {
+  position: absolute; top: 12px; right: 12px; z-index: 14; padding: 9px 13px;
+  border: 1px solid rgba(43,91,99,.3); border-radius: 999px; color: #24434a;
+  background: rgba(250,253,250,.9); font: 600 10px system-ui, sans-serif;
+  cursor: pointer; pointer-events: auto; backdrop-filter: blur(12px);
+}
+.sceneJoystick {
+  position: absolute; left: clamp(14px,4vw,34px); bottom: clamp(16px,4vh,32px);
+  width: 132px; height: 132px; display: grid; place-items: center;
+  border: 1px solid rgba(43,91,99,.24); border-radius: 50%;
+  background: radial-gradient(circle,rgba(43,91,99,.08),rgba(250,253,250,.38) 72%);
+  pointer-events: auto; touch-action: none; user-select: none;
+}
+.sceneJoystickRing {
+  width: 78px; height: 78px; display: grid; place-items: center;
+  border: 1px solid rgba(43,91,99,.38); border-radius: 50%; background: rgba(250,253,250,.4);
+}
+.sceneJoystickKnob {
+  width: 48px; height: 48px; display: block; border: 1px solid rgba(184,137,78,.8);
+  border-radius: 50%; background: radial-gradient(circle at 35% 30%,#f4e3bf,#b8894e 68%,#6b5940);
+  box-shadow: 0 5px 18px rgba(0,0,0,.2); transition: transform .04s linear;
+}
+.sceneActionButtons {
+  position: absolute; right: clamp(14px,4vw,34px); bottom: clamp(16px,4vh,32px);
+  display: grid; grid-template-columns: repeat(2,minmax(64px,auto)); align-items: end;
+  gap: 12px; pointer-events: auto;
+}
+.sceneRunButton, .sceneJumpButton {
+  min-width: 66px; min-height: 66px; border: 1px solid rgba(43,91,99,.35);
+  border-radius: 50%; background: rgba(250,253,250,.88); color: #24434a;
+  font: 700 10px system-ui, sans-serif; cursor: pointer; touch-action: none;
+  box-shadow: 0 6px 20px rgba(0,0,0,.16); backdrop-filter: blur(12px);
+}
+.sceneRunButton { min-height: 54px; min-width: 72px; border-radius: 28px; }
+.sceneRunButton.is-active, .sceneRunButton:active { color: #fff; background: #557d68; border-color: #557d68; }
+.sceneJumpButton {
+  width: 76px; height: 76px; border-color: rgba(184,137,78,.75);
+  background: radial-gradient(circle at 35% 25%,rgba(233,184,110,.48),rgba(250,253,250,.92) 72%);
+  font-size: 20px;
+}
+.sceneJumpButton small { font-size: 7px; letter-spacing: .08em; }
+.sceneActionButtons .sceneInteract {
+  position: relative; left: auto; bottom: auto; transform: none; grid-column: 1 / -1;
+  justify-self: end; max-width: 210px; padding: 9px 12px; border: 1px solid rgba(184,137,78,.55);
+  border-radius: 8px; background: rgba(250,253,250,.92); color: #76552d; font: 600 10px system-ui,sans-serif;
+  cursor: pointer; pointer-events: auto;
+}
+@media (max-width: 640px) {
+  .sceneControlsHint { top: 58px; left: 12px; max-width: calc(100% - 24px); font-size: 9px; }
+  .sceneJoystick { width: 108px; height: 108px; left: 12px; bottom: 14px; }
+  .sceneJoystickRing { width: 70px; height: 70px; }
+  .sceneJoystickKnob { width: 44px; height: 44px; }
+  .sceneActionButtons { right: 12px; bottom: 14px; gap: 8px; }
+  .sceneRunButton { min-width: 60px; min-height: 48px; }
+  .sceneJumpButton { width: 68px; height: 68px; }
+  .sceneFullscreen { top: 10px; right: 10px; }
+  .sceneActionButtons .sceneInteract { max-width: 175px; font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sceneJoystickKnob { transition: none; }
+}
