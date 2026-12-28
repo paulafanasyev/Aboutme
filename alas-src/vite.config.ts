@@ -9,6 +9,7 @@ export default defineConfig({
   root,
   base: './',
   plugins: [react()],
+  preview: { allowedHosts: ['.vercel.run'] },
   build: {
     outDir,
     emptyOutDir: true,
