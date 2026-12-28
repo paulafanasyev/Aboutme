@@ -451,7 +451,7 @@ export function buildPlayer(isLight) {
   feetHalo.position.y = 0.02
   player.add(feetHalo)
 
-  player.scale.setScalar(1.12)
+  player.scale.setScalar(1.2)
   player.position.set(0.05, -1.34, 2.1)
   player.traverse((part) => {
     if (part.isMesh) {
