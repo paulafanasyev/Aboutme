@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { buildSakhaWorld } from './sakhaWorldFactory'
 import { buildPlayer } from './sakhaPlayer'
 
@@ -56,7 +57,7 @@ export default function SakhaThreeScene({ lang = 'ru', theme = 'light' }) {
     scene.add(sun)
 
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 90)
-    camera.position.set(0, 1.65, 9.5)
+    camera.position.set(0, 1.75, 8.2)
     camera.lookAt(0, 0.15, 0)
 
     try {
@@ -105,6 +106,38 @@ export default function SakhaThreeScene({ lang = 'ru', theme = 'light' }) {
     const { waterMaterial, stones, hearth, interactiveTargets } = buildSakhaWorld(scene, isLight)
     const { player, legPivots, armPivots, feetHalo, basePlayerY } = buildPlayer(isLight)
     scene.add(player)
+
+    // Local Sakha landmarks and a living horse complete the meadow.
+    const animalMixers = []
+    const gltfLoader = new GLTFLoader()
+    gltfLoader.load(import.meta.env.BASE_URL + 'models/Urasa.glb', (gltf) => {
+      if (disposed) return
+      const urasa = gltf.scene
+      urasa.position.set(3.15, 0, -3.05)
+      urasa.rotation.y = -0.28
+      urasa.scale.setScalar(0.36)
+      urasa.traverse((part) => {
+        if (part.isMesh) { part.castShadow = true; part.receiveShadow = true }
+      })
+      scene.add(urasa)
+    }, undefined, (error) => console.warn('Urasa model could not be loaded', error))
+    gltfLoader.load(import.meta.env.BASE_URL + 'models/Horse.glb', (gltf) => {
+      if (disposed) return
+      const horse = gltf.scene
+      horse.position.set(-3.15, 0, -1.55)
+      horse.rotation.y = -Math.PI / 2
+      horse.scale.setScalar(0.72)
+      horse.traverse((part) => {
+        if (part.isMesh) { part.castShadow = true; part.receiveShadow = true }
+      })
+      scene.add(horse)
+      const idleClip = gltf.animations.find((clip) => /Idle/i.test(clip.name))
+      if (idleClip) {
+        const mixer = new THREE.AnimationMixer(horse)
+        mixer.clipAction(idleClip).setEffectiveTimeScale(0.75).play()
+        animalMixers.push(mixer)
+      }
+    }, undefined, (error) => console.warn('Horse model could not be loaded', error))
 
     const worldBounds = { minX: -7.1, maxX: 7.1, minZ: -5.8, maxZ: 4.4 }
     let jumpVelocity = 0, jumpHeight = 0, runHeld = false
@@ -265,9 +298,10 @@ export default function SakhaThreeScene({ lang = 'ru', theme = 'light' }) {
         feetHalo.material.opacity = 0.45 + Math.sin(t * 2.5) * 0.2
       }
       camera.position.x += (player.position.x * 0.12 + pointerX * 0.25 - camera.position.x) * 0.06
-      camera.position.y += (1.65 + jumpHeight * 0.15 - camera.position.y) * 0.06
-      camera.position.z += (9.5 + (player.position.z - 2.1) * 0.08 - camera.position.z) * 0.06
-      camera.lookAt(player.position.x * 0.12, 0.15, (player.position.z - 2.1) * 0.12)
+      camera.position.y += (1.75 + jumpHeight * 0.15 - camera.position.y) * 0.06
+      camera.position.z += (8.2 + (player.position.z - 2.1) * 0.08 - camera.position.z) * 0.06
+      camera.lookAt(player.position.x * 0.12, 0.18, (player.position.z - 2.1) * 0.12)
+      animalMixers.forEach((mixer) => mixer.update(dt))
       renderer.render(scene, camera)
     }
     setSceneReady(true)
@@ -276,6 +310,7 @@ export default function SakhaThreeScene({ lang = 'ru', theme = 'light' }) {
     return () => {
       disposed = true
       cancelAnimationFrame(frameId)
+      animalMixers.forEach((mixer) => mixer.stopAllAction())
       ro.disconnect(); vo?.disconnect()
       window.removeEventListener('keydown', onKeyDown)
       window.removeEventListener('keyup', onKeyUp)
