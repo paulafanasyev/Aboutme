@@ -85,12 +85,12 @@ export default function ImmersiveScene({ lang = 'ru', onReady, onError }: Props)
         camera.lookAt(0, 3, -32)
 
         renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' })
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 720 ? 1.35 : 1.8))
         renderer.setSize(window.innerWidth, window.innerHeight)
         renderer.outputColorSpace = THREE.SRGBColorSpace
         renderer.toneMapping = THREE.ACESFilmicToneMapping
         renderer.toneMappingExposure = 1.22
-        renderer.shadowMap.enabled = true
+        renderer.shadowMap.enabled = window.innerWidth > 720
         renderer.shadowMap.type = THREE.PCFSoftShadowMap
         renderer.domElement.className = 'scene3dCanvas'
         renderer.domElement.setAttribute('aria-hidden', 'true')
@@ -100,7 +100,7 @@ export default function ImmersiveScene({ lang = 'ru', onReady, onError }: Props)
         const moonLight = new THREE.DirectionalLight('#fff0d0', 3.0)
         moonLight.position.set(-35, 54, 22)
         moonLight.castShadow = true
-        moonLight.shadow.mapSize.set(2048, 2048)
+        moonLight.shadow.mapSize.set(window.innerWidth > 720 ? 2048 : 512, window.innerWidth > 720 ? 2048 : 512)
         moonLight.shadow.camera.left = -65
         moonLight.shadow.camera.right = 65
         moonLight.shadow.camera.top = 65
@@ -376,6 +376,8 @@ export default function ImmersiveScene({ lang = 'ru', onReady, onError }: Props)
           if (!renderer || disposed) return
           camera.aspect = window.innerWidth / window.innerHeight
           camera.updateProjectionMatrix()
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 720 ? 1.35 : 1.8))
+          renderer.shadowMap.enabled = window.innerWidth > 720
           renderer.setSize(window.innerWidth, window.innerHeight)
         }
         window.addEventListener('resize', resizeHandler)
