@@ -18,6 +18,7 @@ export default function ImmersiveScene({ lang = 'ru', onReady, onError }: Props)
     let disposed = false
     let frame = 0
     let renderer: any
+    let scene: any
     let resizeHandler: (() => void) | undefined
     let pointerHandler: ((event: PointerEvent) => void) | undefined
     let leaveHandler: (() => void) | undefined
@@ -66,7 +67,7 @@ export default function ImmersiveScene({ lang = 'ru', onReady, onError }: Props)
         const THREE: any = await import(/* @vite-ignore */ moduleUrl)
         if (disposed || !hostRef.current) return
 
-        const scene = new THREE.Scene()
+        scene = new THREE.Scene()
         scene.background = new THREE.Color('#b9ddec')
         scene.fog = new THREE.FogExp2('#b9ddec', 0.0044)
         const skyDome = new THREE.Mesh(
