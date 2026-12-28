@@ -10,9 +10,9 @@ export default function SakhaThreeScene({ lang = 'ru', theme = 'light' }) {
   const [sceneReady, setSceneReady] = useState(false)
   const isLight = true
   const controlCopy = ({
-    ru: { label: 'Игровое управление', hint: 'Джойстик · БЕГ · A — прыжок · E — открыть', interact: 'Открыть ориентир', run: 'БЕГ', jump: 'ПРЫЖОК', fullscreen: 'На весь экран', exitFullscreen: 'Свернуть' },
-    en: { label: 'Game controls', hint: 'Joystick · RUN · A — jump · E — interact', interact: 'Open landmark', run: 'RUN', jump: 'JUMP', fullscreen: 'Fullscreen', exitFullscreen: 'Exit fullscreen' },
-    vi: { label: 'Điều khiển', hint: 'Joystick · CHẠY · A — nhảy · E — tương tác', interact: 'Mở địa điểm', run: 'CHẠY', jump: 'NHẢY', fullscreen: 'Toàn màn hình', exitFullscreen: 'Thoát' },
+    ru: { label: 'Игровое управление', hint: 'WASD / джойстик · Shift / БЕГ · Space / A — прыжок · E — ориентир', interact: 'Открыть ориентир', run: 'БЕГ', jump: 'ПРЫЖОК', fullscreen: 'На весь экран', exitFullscreen: 'Свернуть' },
+    en: { label: 'Game controls', hint: 'WASD / joystick · Shift / RUN · Space / A — jump · E — interact', interact: 'Open landmark', run: 'RUN', jump: 'JUMP', fullscreen: 'Fullscreen', exitFullscreen: 'Exit fullscreen' },
+    vi: { label: 'Điều khiển', hint: 'WASD / joystick · Shift / CHẠY · Space / A — nhảy · E — tương tác', interact: 'Mở địa điểm', run: 'CHẠY', jump: 'NHẢY', fullscreen: 'Toàn màn hình', exitFullscreen: 'Thoát' },
   })[lang] || { label: 'Controls', hint: 'WASD · E interact', interact: 'Open', run: 'RUN', jump: 'JUMP', fullscreen: 'Fullscreen', exitFullscreen: 'Exit' }
   const loadingLabel = ({ ru: 'Создаю мир Саха…', en: 'Building the Sakha world…', vi: 'Đang dựng không gian Saha…' })[lang] || 'Building…'
 
@@ -113,9 +113,9 @@ export default function SakhaThreeScene({ lang = 'ru', theme = 'light' }) {
     gltfLoader.load(import.meta.env.BASE_URL + 'models/Urasa.glb', (gltf) => {
       if (disposed) return
       const urasa = gltf.scene
-      urasa.position.set(3.15, 0, -3.05)
+      urasa.position.set(3.0, 0, -3.25)
       urasa.rotation.y = -0.28
-      urasa.scale.setScalar(0.36)
+      urasa.scale.setScalar(0.28)
       urasa.traverse((part) => {
         if (part.isMesh) { part.castShadow = true; part.receiveShadow = true }
       })
@@ -124,9 +124,9 @@ export default function SakhaThreeScene({ lang = 'ru', theme = 'light' }) {
     gltfLoader.load(import.meta.env.BASE_URL + 'models/Horse.glb', (gltf) => {
       if (disposed) return
       const horse = gltf.scene
-      horse.position.set(-3.15, 0, -1.55)
+      horse.position.set(-2.75, 0, -1.7)
       horse.rotation.y = -Math.PI / 2
-      horse.scale.setScalar(0.72)
+      horse.scale.setScalar(0.32)
       horse.traverse((part) => {
         if (part.isMesh) { part.castShadow = true; part.receiveShadow = true }
       })
